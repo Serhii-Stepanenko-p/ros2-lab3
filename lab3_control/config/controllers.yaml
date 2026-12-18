@@ -1,0 +1,28 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 20
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    position_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+position_controller:
+  ros__parameters:
+    joints:
+      - arm_joint
+    interface_name: position
+
+trajectory_controller:
+  ros__parameters:
+    joints:
+      - arm_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity

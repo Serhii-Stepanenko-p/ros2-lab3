@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" main_tree_to_execute="CleanRoom">
+  <BehaviorTree ID="CleanRoom">
+    <Sequence name="clean_room">
+      <SubTree ID="CheckSupplies" _autoremap="true"/>
+      <RemoveOldLinen/>
+      <SubTree ID="RemoveStains" _autoremap="true"/>
+      <PutSheets/>
+      <PutPillowcases/>
+      <SubTree ID="BlanketBySeason" _autoremap="true"/>
+      <ReportDone/>
+    </Sequence>
+  </BehaviorTree>
+  <BehaviorTree ID="CheckSupplies">
+    <Sequence>
+      <Fallback>
+        <CheckFlag name="Подушки є" value="{pillows_present}"/>
+        <FetchItem what="подушки"/>
+      </Fallback>
+      <Fallback>
+        <CheckFlag name="Простирадла є" value="{sheets_present}"/>
+        <FetchItem what="простирадла"/>
+      </Fallback>
+    </Sequence>
+  </BehaviorTree>
+  <BehaviorTree ID="RemoveStains">
+    <Fallback>
+      <Inverter>
+        <CheckFlag name="Є пляма" value="{has_stain}"/>
+      </Inverter>
+      <RetryUntilSuccessful num_attempts="3">
+        <CleanStain attempts="{stain_attempts}"/>
+      </RetryUntilSuccessful>
+      <ReportToStaff what="пляму не вдалося вивести за 3 спроби"/>
+    </Fallback>
+  </BehaviorTree>
+  <BehaviorTree ID="BlanketBySeason">
+    <Fallback>
+      <Sequence>
+        <IsSeason season="{season}" expected="winter"/>
+        <PutBlanket what="тепла зимова ковдра"/>
+      </Sequence>
+      <PutBlanket what="легка літня ковдра"/>
+    </Fallback>
+  </BehaviorTree>
+
+</root>
